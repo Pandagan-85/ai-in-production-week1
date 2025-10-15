@@ -28,7 +28,8 @@ An AI-powered healthcare application that helps doctors generate professional pa
 - ✅ Subscription management and billing
 - ✅ Modern, responsive UI with Tailwind CSS
 - ✅ JWT-secured backend API with FastAPI
-- ✅ Deployed on Vercel
+- ✅ Containerized with Docker for consistent deployments
+- ✅ Deployed on AWS App Runner (Ireland region)
 
 ### Screenshots
 
@@ -49,7 +50,7 @@ An AI-powered healthcare application that helps doctors generate professional pa
 
 ### Week 1: Building a Production SaaS
 
-**Current Status**: Day 3 Complete - Authentication & Subscriptions Implemented
+**Current Status**: Day 5 Complete - Docker & AWS Deployment
 
 #### Completed
 
@@ -79,6 +80,16 @@ An AI-powered healthcare application that helps doctors generate professional pa
 - ✅ Automated action items for doctors
 - ✅ Patient-friendly email drafts
 - ✅ Professional healthcare UI/UX design
+
+**Day 5: Docker Containerization & AWS Deployment**
+- ✅ Containerize full-stack application with Docker
+- ✅ Convert Next.js to static export for single-container architecture
+- ✅ Create multi-stage Dockerfile (Node.js build + Python runtime)
+- ✅ Set up AWS account with IAM users and budget alerts
+- ✅ Deploy to AWS App Runner with auto-scaling
+- ✅ Configure Amazon ECR (Elastic Container Registry)
+- ✅ Implement health checks and CloudWatch monitoring
+- ✅ Production deployment with HTTPS and custom domains support
 
 #### Key Features Implemented
 
@@ -116,7 +127,12 @@ An AI-powered healthcare application that helps doctors generate professional pa
 - **JWT** - Secure token-based authentication
 
 ### Deployment & Infrastructure
-- **Vercel** - Full-stack hosting (frontend + serverless Python functions)
+- **Docker** - Containerization for consistent deployments across environments
+- **AWS App Runner** - Serverless container hosting with auto-scaling
+- **Amazon ECR** - Container registry for Docker images
+- **AWS CloudWatch** - Application monitoring and logging
+- **AWS IAM** - Identity and access management
+- **Vercel** - Alternative deployment (frontend + serverless Python functions)
 - **Environment Variables** - Secure API key management
 
 ## About Me
@@ -128,17 +144,87 @@ I'm currently learning how to build production-ready AI applications through thi
 - [Generative and Agentic AI in Production - Udemy Course](https://www.udemy.com/course/generative-and-agentic-ai-in-production/)
 - [Edward Donner's Website](https://edwarddonner.com/)
 
+## Deployment Options
+
+This project supports two deployment architectures, each with its own advantages:
+
+### 🚀 AWS App Runner (Current - Production-Ready)
+
+**Architecture:**
+- Single Docker container serving both frontend (static Next.js export) and backend (FastAPI)
+- Deployed on AWS App Runner in **Europe (Ireland) - eu-west-1**
+- Auto-scaling from 0.25 vCPU / 0.5 GB RAM
+- HTTPS enabled by default with AWS-managed certificates
+
+**Why Ireland for Italian users?**
+- ✅ **Best for learning/testing**: Most stable AWS region in Europe with extensive documentation
+- ✅ **Cost-effective**: Slightly lower costs than Paris/Frankfurt
+- ✅ **Feature-complete**: All AWS services available first in Ireland
+- ✅ **Good latency**: ~40-60ms from Italy (imperceptible difference for web apps)
+- ✅ **Community support**: Largest AWS community in Europe
+
+**For production Italian apps**: Consider **Europe (Paris) - eu-west-3**
+- 📍 Closest to Italy (~700km vs 1,800km)
+- ⚡ Better latency (~25-35ms from Italy)
+- 🇪🇺 Data stays in continental EU
+- 💰 Slightly higher costs (+5-10%)
+
+**Costs**: ~$5-7/month for minimal configuration (can pause when not in use)
+
+**Pros:**
+- Full control over infrastructure
+- Professional containerized deployment
+- Easy to migrate to other cloud providers
+- Production-grade monitoring with CloudWatch
+- Suitable for enterprise environments
+
+**Cons:**
+- More complex initial setup
+- Manual deployments (or requires CI/CD setup)
+- Ongoing AWS costs
+
+---
+
+### ⚡ Vercel (Alternative - Serverless)
+
+**Architecture:**
+- Next.js frontend on Vercel Edge Network
+- FastAPI backend as Vercel Serverless Functions
+- Automatic deployments from Git
+
+**Pros:**
+- Zero-config deployment
+- Automatic HTTPS and CDN
+- Git-based workflow
+- Free hobby tier
+- Global edge network
+
+**Cons:**
+- Vendor lock-in
+- Limited backend execution time (10s on free tier)
+- Less control over infrastructure
+
+---
+
 ## Project Structure
 
 ```
 saas/
-├── pages/              # Next.js pages
+├── pages/              # Next.js pages (static export for AWS)
 │   ├── index.tsx      # Landing page
 │   ├── product.tsx    # Protected product page
-│   └── api/           # API routes
+│   └── _app.tsx       # App wrapper with Clerk provider
 ├── api/               # FastAPI backend
+│   ├── index.py       # Vercel-compatible API
+│   └── server.py      # AWS/Docker server (serves static files + API)
 ├── week1/             # Course materials and notes
-└── styles/            # Global styles
+├── screenshots/       # Application screenshots
+├── styles/            # Global styles
+├── Dockerfile         # Multi-stage Docker build
+├── .dockerignore      # Docker build exclusions
+├── requirements.txt   # Python dependencies
+├── package.json       # Node.js dependencies
+└── next.config.ts     # Next.js configuration (static export enabled)
 ```
 
 ## Getting Started
@@ -146,10 +232,12 @@ saas/
 ### Prerequisites
 - Node.js 18+
 - Python 3.9+
+- Docker Desktop (for containerized deployment)
 - OpenAI API key
 - Clerk account
+- AWS account (for AWS deployment)
 
-### Installation
+### Local Development
 
 1. Clone the repository
 ```bash
@@ -167,12 +255,65 @@ npm install
 pip install -r requirements.txt
 ```
 
-4. Set up environment variables (see course materials for details)
-
-5. Run the development server
+4. Set up environment variables
+Create a `.env.local` file with:
 ```bash
-npm run dev
+NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_...
+CLERK_SECRET_KEY=sk_test_...
+CLERK_JWKS_URL=https://...
+OPENAI_API_KEY=sk-proj-...
 ```
+
+5. Run with Docker (recommended)
+```bash
+# Build the image
+docker build \
+  --build-arg NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_key" \
+  -t consultation-app .
+
+# Run the container
+docker run -p 8000:8000 --env-file .env.local consultation-app
+```
+
+6. Or run development servers separately
+```bash
+# Frontend
+npm run dev
+
+# Backend (in another terminal)
+cd api && uvicorn index:app --reload
+```
+
+### AWS Deployment
+
+1. Install AWS CLI and configure credentials
+```bash
+aws configure
+```
+
+2. Create ECR repository and push image
+```bash
+# Authenticate Docker with ECR
+aws ecr get-login-password --region eu-west-1 | \
+  docker login --username AWS --password-stdin <account-id>.dkr.ecr.eu-west-1.amazonaws.com
+
+# Build for production
+docker build --platform linux/amd64 \
+  --build-arg NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY="your_key" \
+  -t consultation-app .
+
+# Tag and push
+docker tag consultation-app:latest <account-id>.dkr.ecr.eu-west-1.amazonaws.com/consultation-app:latest
+docker push <account-id>.dkr.ecr.eu-west-1.amazonaws.com/consultation-app:latest
+```
+
+3. Create App Runner service via AWS Console
+   - Select ECR image
+   - Configure environment variables
+   - Set port to 8000
+   - Enable health check at `/health`
+
+See [week1/day5.md](week1/day5.md) for detailed deployment instructions.
 
 ---
 
