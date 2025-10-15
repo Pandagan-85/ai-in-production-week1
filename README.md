@@ -13,18 +13,37 @@ This repository contains my work and projects from the **AI in Production** (Wee
 - **Focus**: Building production-ready AI applications
 - **Format**: Weekly modules with hands-on projects
 
-## 🚀 Current Project: Business Idea Generator SaaS
+## 🚀 Current Project: Healthcare Consultation Assistant
 
-An AI-powered SaaS application that generates innovative business ideas using OpenAI's GPT models. The app features user authentication, subscription management, and real-time AI streaming responses.
+An AI-powered healthcare application that helps doctors generate professional patient summaries, action items, and patient-friendly emails from their consultation notes. Built with enterprise-grade authentication and real-time AI streaming.
 
 ### Features
 
-- ✅ Real-time AI idea generation with streaming responses
-- ✅ User authentication with Clerk
+- ✅ AI-generated patient visit summaries
+- ✅ Automated next steps for doctors
+- ✅ Patient-friendly email drafts
+- ✅ Structured consultation forms with date picker
+- ✅ Real-time streaming responses
+- ✅ User authentication with Clerk (Google, GitHub, Email)
 - ✅ Subscription management and billing
 - ✅ Modern, responsive UI with Tailwind CSS
-- ✅ Backend API with FastAPI
+- ✅ JWT-secured backend API with FastAPI
 - ✅ Deployed on Vercel
+
+### Screenshots
+
+<div align="center">
+
+**Step 1: Consultation Form**
+![Consultation Form](screenshots/healthcare_day_4/step_1_form.png)
+
+**Step 2: AI-Generated Summary & Next Steps**
+![Summary and Next Steps](screenshots/healthcare_day_4/step_2_summary_next_step_for_doctor.png)
+
+**Step 3: Patient Email Draft**
+![Patient Email Draft](screenshots/healthcare_day_4/step_3_draft_email.png)
+
+</div>
 
 ## Progress
 
@@ -53,9 +72,21 @@ An AI-powered SaaS application that generates innovative business ideas using Op
 - ✅ Pricing table and payment processing
 - ✅ User profile management
 
+**Day 4: Healthcare Consultation Assistant**
+- ✅ Transform app into healthcare consultation tool
+- ✅ Structured form with patient name, visit date, and consultation notes
+- ✅ AI-generated visit summaries for medical records
+- ✅ Automated action items for doctors
+- ✅ Patient-friendly email drafts
+- ✅ Professional healthcare UI/UX design
+
 #### Key Features Implemented
 
-- Real-time AI idea generation with streaming
+- Healthcare consultation note processing with AI
+- Structured patient visit forms with date picker
+- AI-generated medical summaries and action items
+- Patient communication drafts in friendly language
+- Real-time streaming responses
 - Multi-provider authentication (Google, GitHub, Email, Apple)
 - Subscription-based access control
 - JWT-secured API endpoints
@@ -71,6 +102,7 @@ An AI-powered SaaS application that generates innovative business ideas using Op
 - **Tailwind CSS** - Utility-first CSS framework
 - **Clerk** - Authentication and user management
 - **React Markdown** - Rendering AI-generated content
+- **React Datepicker** - Date selection for consultation forms
 
 ### Backend
 - **FastAPI** - Modern Python web framework
